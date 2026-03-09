@@ -1,0 +1,85 @@
+name: Review Report
+description: Reportar falso positivo ou regra de negocio nao considerada pelo code review
+title: "[review-report] "
+labels: ["review-report"]
+body:
+  - type: input
+    id: pr-link
+    attributes:
+      label: Link da PR
+      description: URL completa da PR onde o problema ocorreu
+      placeholder: "https://github.com/infinitybase/repo/pull/123"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo do problema
+      options:
+        - false-positive
+        - business-rule
+    validations:
+      required: true
+
+  - type: input
+    id: project
+    attributes:
+      label: Projeto
+      description: Nome do projeto (ex BAKO, CARROPAGO, SILHOUETTE, BAUHAUS)
+      placeholder: "BAKO"
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repositorio
+      description: owner/repo onde o review ocorreu
+      placeholder: "infinitybase/bako-safe-ui"
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Codigo flaggado
+      description: O trecho de codigo que a IA flaggou incorretamente
+      render: typescript
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai-comment
+    attributes:
+      label: Comentario da IA
+      description: O que a IA disse (copie o comentario do bot)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai-severity
+    attributes:
+      label: Severidade do comentario da IA
+      options:
+        - CRITICAL
+        - IMPORTANT
+        - SUGGESTION
+    validations:
+      required: true
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Por que esta errado
+      description: Explique por que o comentario da IA esta incorreto
+    validations:
+      required: true
+
+  - type: textarea
+    id: business-rule
+    attributes:
+      label: Regra de negocio (se aplicavel)
+      description: Se o tipo for business-rule, descreva a regra que a IA deveria ter considerado
+    validations:
+      required: false
